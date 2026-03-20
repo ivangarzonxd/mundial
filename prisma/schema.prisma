@@ -1,0 +1,91 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+enum TarjetaTipo {
+  AMARILLA
+  ROJA
+}
+
+enum EstadoPartido {
+  PENDIENTE
+  EN_JUEGO
+  FINALIZADO
+}
+
+model Equipo {
+  id                Int       @id @default(autoincrement())
+  nombre            String
+  codigoFifa        String
+  banderaUrl        String
+  rankingFifa       Int?
+  grupoId           Int?
+  grupo             Grupo?    @relation(fields: [grupoId], references: [id])
+  jugadores         Jugador[]
+  partidosLocal     Partido[] @relation("PartidosLocal")
+  partidosVisitante Partido[] @relation("PartidosVisitante")
+}
+
+model Jugador {
+  id        Int       @id @default(autoincrement())
+  nombre    String
+  posicion  String
+  dorsal    Int
+  edad      Int
+  equipoId  Int
+  equipo    Equipo    @relation(fields: [equipoId], references: [id])
+  goles     Gol[]
+  tarjetas  Tarjeta[]
+}
+
+model Partido {
+  id               Int       @id @default(autoincrement())
+  equipoLocalId    Int?
+  equipoVisitanteId Int?
+  equipoLocal      Equipo?   @relation("PartidosLocal", fields: [equipoLocalId], references: [id])
+  equipoVisitante  Equipo?   @relation("PartidosVisitante", fields: [equipoVisitanteId], references: [id])
+  numeroOficial    Int?      @unique
+  estado           EstadoPartido @default(PENDIENTE)
+  golesLocal       Int       @default(0)
+  golesVisitante   Int       @default(0)
+  fecha            DateTime
+  estadio          String
+  ciudad           String
+  goles            Gol[]
+  tarjetas         Tarjeta[]
+  grupoId          Int?
+  grupo            Grupo?    @relation(fields: [grupoId], references: [id])
+}
+
+model Gol {
+  id        Int     @id @default(autoincrement())
+  jugadorId Int
+  partidoId Int
+  minuto    Int?
+  cantidad  Int
+  jugador   Jugador @relation(fields: [jugadorId], references: [id])
+  partido   Partido @relation(fields: [partidoId], references: [id])
+}
+
+model Tarjeta {
+  id        Int         @id @default(autoincrement())
+  jugadorId Int
+  partidoId Int
+  minuto    Int?
+  tipo      TarjetaTipo
+  cantidad  Int
+  jugador   Jugador     @relation(fields: [jugadorId], references: [id])
+  partido   Partido     @relation(fields: [partidoId], references: [id])
+}
+
+model Grupo {
+  id       Int       @id @default(autoincrement())
+  nombre   String
+  equipos  Equipo[]
+  partidos Partido[]
+}

@@ -1,36 +1,93 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Mundial 2026
 
-## Getting Started
+Aplicacion web del Mundial 2026 con area publica y panel de administracion.
 
-First, run the development server:
+## Stack
+- Next.js 16 (App Router)
+- React 19 + TypeScript
+- Prisma + SQLite
+- NextAuth (Credentials)
+- Tailwind CSS v4
+- Zod
 
+## Funcionalidades
+- Landing con hero a pantalla completa
+- Calendario de partidos
+- Grupos y clasificacion con criterios FIFA
+- Goleadores
+- Buscador y detalle de equipos
+- Detalle de partido con timeline de goles y tarjetas por minuto
+- Panel admin con login para:
+- actualizar marcador y estado de partido
+- registrar goles y tarjetas
+- asignar equipos cuando hay "Por definir"
+
+## Requisitos
+- Node.js 20+
+- npm 10+
+
+## Instalacion
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Variables de entorno
+Crear `.env` en la raiz:
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```env
+DATABASE_URL="file:./prisma/dev.db"
+NEXTAUTH_SECRET="cambia-este-secreto-en-produccion"
+ADMIN_USUARIO="admin"
+ADMIN_PASSWORD="admin123"
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Base de datos
+Generar cliente Prisma:
 
-## Learn More
+```bash
+npm run prisma:generate
+```
 
-To learn more about Next.js, take a look at the following resources:
+Aplicar migraciones:
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+```bash
+npm run prisma:migrate
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Cargar seed:
 
-## Deploy on Vercel
+```bash
+npm run prisma:seed
+```
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Desarrollo
+```bash
+npm run dev
+```
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Calidad de codigo
+```bash
+npm run lint
+npx tsc --noEmit
+```
+
+## Scripts
+- `npm run dev`: inicia entorno local
+- `npm run build`: build de produccion
+- `npm run start`: ejecutar build
+- `npm run lint`: lint
+- `npm run prisma:generate`: generar cliente Prisma
+- `npm run prisma:migrate`: ejecutar migracion Prisma
+- `npm run prisma:seed`: ejecutar seed
+
+## Estructura principal
+- `app/`: rutas y UI
+- `app/api/`: endpoints
+- `app/admin/`: panel admin
+- `lib/`: logica de negocio y utilidades
+- `prisma/`: schema, migraciones y seed
+- `components/ui/`: componentes UI base
+- `public/`: assets estaticos
+
+## Nota sobre documentacion tecnica
+El inventario tecnico detallado y plan de mejoras esta en `agent.md`.

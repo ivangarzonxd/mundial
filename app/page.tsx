@@ -1,65 +1,45 @@
+import Link from "next/link";
 import Image from "next/image";
 
 export default function Home() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
+    <main className="flex flex-1 flex-col">
+      <section className="relative h-[100svh] overflow-hidden">
         <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
+          src="/mundial.webp"
+          alt="Mundial 2026"
+          fill
           priority
+          sizes="100vw"
+          className="object-cover object-top"
         />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
+        <div className="absolute inset-0 bg-gradient-to-b from-black/20 via-black/35 to-black/55" />
+
+        <div className="contenedor-ancho relative flex h-full items-end pb-28 md:pb-24">
+          <div className="max-w-5xl">
+            <p className="text-3xl font-black uppercase tracking-[0.14em] text-[#ffd082] [text-shadow:0_6px_20px_rgba(0,0,0,0.6)] md:text-5xl">Camino a la final</p>
+            <h1 className="mt-4 text-5xl font-black leading-tight text-white [text-shadow:0_8px_28px_rgba(0,0,0,0.7)] md:text-7xl">
+              Sigue el Mundial 2026 con calendario, tablas por grupo y ranking de goleadores.
+            </h1>
+          </div>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+
+        <div className="absolute inset-x-0 bottom-6 z-10">
+          <div className="contenedor-ancho">
+            <div className="inline-flex flex-wrap gap-3">
+              <Link href="/calendario" className="rounded-full border border-white/45 bg-white/92 px-10 py-4 text-lg font-bold text-[var(--tinta-oscura)] shadow-[0_12px_30px_-10px_rgba(0,0,0,0.55)]">
+                Ver calendario
+              </Link>
+              <Link href="/grupos" className="rounded-full border border-white/45 bg-white/92 px-10 py-4 text-lg font-bold text-[var(--tinta-oscura)] shadow-[0_12px_30px_-10px_rgba(0,0,0,0.55)]">
+                Ver grupos
+              </Link>
+              <Link href="/goleadores" className="rounded-full border border-white/45 bg-white/92 px-10 py-4 text-lg font-bold text-[var(--tinta-oscura)] shadow-[0_12px_30px_-10px_rgba(0,0,0,0.55)]">
+                Ver goleadores
+              </Link>
+            </div>
+          </div>
         </div>
-      </main>
-    </div>
+      </section>
+    </main>
   );
 }
